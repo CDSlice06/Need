@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Need - 连接邻里需求，让互助温暖生活</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#f0faf4', 100: '#e8f5ed', 200: '#d4edda', 300: '#afe7c9', 400: '#94d8b3', 500: '#5CBF8A', 600: '#4DAF7A', 700: '#3da36a', 800: '#2d8654' },
+            cream: { 50: '#faf9f6', 100: '#f5f5f0', 200: '#e8e8e0' },
+            macaron: { pink: '#fce4ec', purple: '#f3e5f5', beige: '#faf3e0', yellow: '#fffde7', blue: '#e3f2fd', cream: '#fff8e7' }
+          },
+          boxShadow: { soft: '0 4px 20px rgba(0,0,0,0.06)', 'soft-hover': '0 8px 30px rgba(0,0,0,0.1)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+    body { font-family: 'Noto Sans SC', sans-serif; }
+    .card-3d { transition: all 0.3s ease; }
+    .card-3d:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  </style>
+</head>
+<body class="bg-cream-50 min-h-screen">
+  <div class="min-h-screen flex">
+    <!-- 左侧：登录注册表单区 -->
+    <div class="w-[420px] min-h-screen bg-white flex flex-col justify-center px-10 py-8 relative" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+      <!-- Logo -->
+      <div class="absolute top-8 left-10">
+        <div class="flex items-center gap-1">
+          <span class="text-2xl font-bold text-primary-500">Need</span>
+          <span class="text-lg">❤️</span>
+        </div>
+      </div>
+
+      <!-- 主标题区 -->
+      <div class="mb-6">
+        <h1 class="text-[26px] font-bold text-gray-800 leading-tight mb-3">
+          Need 连接邻里需求，<br>让互助温暖生活
+        </h1>
+        <p class="text-[14px] text-gray-500 mb-4">有求必应，有能必帮，共建美好社区</p>
+        <div class="flex items-center gap-2 text-primary-500 text-sm font-medium mb-2">
+          <span>❝❝❝</span>
+          <span>有需要，就会被看见</span>
+          <span>❞❞❞</span>
+        </div>
+        <p class="text-xs text-primary-400">Where there is need, there is recognition.</p>
+      </div>
+
+      <!-- Tab 切换 -->
+      <div class="flex bg-cream-100 rounded-full mb-6 p-1">
+        <button id="loginTab" onclick="switchTab('login')" class="flex-1 py-2.5 text-[14px] font-medium rounded-full transition-all bg-white text-gray-800 shadow-sm">登录</button>
+        <button id="registerTab" onclick="switchTab('register')" class="flex-1 py-2.5 text-[14px] font-medium rounded-full transition-all text-gray-500 flex items-center justify-center gap-1">
+          <span id="registerCheck" class="hidden">✓</span>注册
+        </button>
+      </div>
+
+      <!-- 登录表单 -->
+      <div id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">手机号 / 邮箱</label>
+          <input type="text" placeholder="请输入手机号或邮箱" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+        </div>
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">密码</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" placeholder="请输入密码" class="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+            <button onclick="togglePassword('loginPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg hover:text-gray-600">👁</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[12px]">
+          <label class="flex items-center gap-2 text-gray-600 cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-500 focus:ring-primary-500" /> 记住我
+          </label>
+          <a href="#" onclick="showForgotPassword()" class="text-primary-500 hover:underline">忘记密码？</a>
+        </div>
+        <button class="w-full py-3.5 bg-primary-500 text-white rounded-xl text-[15px] font-medium hover:bg-primary-600 transition-colors">登录 Need</button>
+        <p class="text-center text-[13px] text-gray-500">还没有账号？<button onclick="switchTab('register')" class="text-primary-500 hover:underline font-medium">立即注册</button></p>
+      </div>
+
+      <!-- 注册表单 -->
+      <div id="registerForm" class="space-y-4 hidden">
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">姓名</label>
+          <input type="text" placeholder="请输入您的姓名" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+        </div>
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">手机号</label>
+          <input type="tel" placeholder="请输入11位手机号" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+        </div>
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">密码</label>
+          <div class="relative">
+            <input id="registerPassword" type="password" placeholder="请设置密码（至少6位）" class="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+            <button onclick="togglePassword('registerPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg hover:text-gray-600">👁</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[13px] text-gray-600 mb-1.5">身份角色</label>
+            <select class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 bg-white">
+              <option value="">请选择</option>
+              <option value="上班族">上班族</option>
+              <option value="学生">学生</option>
+              <option value="退休老人">退休老人</option>
+              <option value="全职宝妈">全职宝妈</option>
+              <option value="自由职业">自由职业</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[13px] text-gray-600 mb-1.5">所在省份</label>
+            <select class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 bg-white">
+              <option value="">请选择</option>
+              <option value="北京市">北京市</option>
+              <option value="上海市">上海市</option>
+              <option value="广东省">广东省</option>
+              <option value="江苏省">江苏省</option>
+              <option value="浙江省">浙江省</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+        </div>
+        <button class="w-full py-3.5 bg-primary-500 text-white rounded-xl text-[15px] font-medium hover:bg-primary-600 transition-colors mt-2">注册 Need</button>
+        <p class="text-center text-[13px] text-gray-500">已有账号？<button onclick="switchTab('login')" class="text-primary-500 hover:underline font-medium">立即登录</button></p>
+      </div>
+
+      <!-- 找回密码表单 -->
+      <div id="forgotPasswordForm" class="space-y-4 hidden">
+        <div class="text-center mb-2">
+          <h2 class="text-[18px] font-bold text-gray-800">找回密码</h2>
+          <p class="text-[13px] text-gray-500 mt-1">输入注册手机号，设置新密码</p>
+        </div>
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">手机号</label>
+          <input type="tel" placeholder="请输入注册时的手机号" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+        </div>
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">新密码</label>
+          <div class="relative">
+            <input id="newPassword" type="password" placeholder="请输入新密码（至少6位）" class="w-full px-4 py-3 pr-10 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+            <button onclick="togglePassword('newPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg hover:text-gray-600">👁</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[13px] text-gray-600 mb-1.5">确认新密码</label>
+          <input type="password" placeholder="请再次输入新密码" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-[14px] focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all" />
+        </div>
+        <button class="w-full py-3.5 bg-primary-500 text-white rounded-xl text-[15px] font-medium hover:bg-primary-600 transition-colors">重置密码</button>
+        <button onclick="showLogin()" class="w-full py-2 text-[13px] text-gray-500 hover:text-gray-700">← 返回登录</button>
+      </div>
+
+      <!-- 底部协议 -->
+      <div class="mt-6 pt-4 border-t border-gray-100">
+        <p class="text-[11px] text-gray-400 text-center leading-relaxed">
+          继续使用即表示您同意 Need 的 <a href="#" class="text-primary-500 hover:underline">服务条款</a> 和 <a href="#" class="text-primary-500 hover:underline">隐私政策</a>
+        </p>
+        <p class="text-[11px] text-gray-400 text-center mt-3 flex items-center justify-center gap-1">
+          <span>❤️</span> 为生活中的每一个需要，找到温暖的解决方案
+        </p>
+      </div>
+    </div>
+
+    <!-- 右侧：功能展示卡片区 -->
+    <div class="flex-1 p-8 bg-cream-50 overflow-auto">
+      <!-- 第一行：有偿劳务 + 无偿互助 -->
+      <div class="grid grid-cols-2 gap-5 mb-5">
+        <!-- 1. 有偿劳务接单 -->
+        <div class="bg-macaron-pink rounded-2xl p-5 card-3d relative overflow-hidden" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="absolute top-4 left-4 w-10 h-10 bg-white/60 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m8 0V6a2 2 0 012 2v2a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2m8 0h2a2 2 0 012 2v2a2 2 0 01-2 2h-2" />
+            </svg>
+          </div>
+          <div class="flex flex-col h-full">
+            <div class="mb-3">
+              <h3 class="text-base font-semibold text-gray-800">有偿劳务接单</h3>
+              <p class="text-xs text-gray-500 mt-1">发布技能服务，灵活接单赚钱</p>
+            </div>
+            <div class="flex-1 flex items-end justify-center">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=3D+soft+clay+cartoon+style%2C+a+young+male+worker+in+green+overalls+holding+a+wrench+and+toolbox%2C+soft+pastel+colors%2C+clay+rendering%2C+round+shapes%2C+no+sharp+edges%2C+pink+tinted+background%2C+cute+and+warm+atmosphere&image_size=landscape_16_9" alt="有偿劳务接单" class="w-full h-40 object-contain rounded-xl" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 无偿积分互助 -->
+        <div class="bg-macaron-purple rounded-2xl p-5 card-3d relative overflow-hidden" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="absolute top-4 left-4 w-10 h-10 bg-white/60 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div class="flex flex-col h-full">
+            <div class="mb-3">
+              <h3 class="text-base font-semibold text-gray-800">无偿积分互助</h3>
+              <p class="text-xs text-gray-500 mt-1">邻里互帮互助，积分兑换好礼</p>
+            </div>
+            <div class="flex-1 flex items-end justify-center">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=3D+soft+clay+cartoon+style%2C+a+young+woman+helping+an+elderly+woman+with+a+heart+symbol+between+them%2C+soft+pastel+colors%2C+clay+rendering%2C+round+shapes%2C+no+sharp+edges%2C+purple+tinted+background%2C+cute+and+warm+atmosphere&image_size=landscape_16_9" alt="无偿积分互助" class="w-full h-40 object-contain rounded-xl" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二行：邻里供需发布（大跨栏） -->
+      <div class="bg-macaron-beige rounded-2xl p-5 card-3d mb-5 relative overflow-hidden" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <h3 class="text-base font-semibold text-gray-800">邻里供需发布</h3>
+            <p class="text-xs text-gray-500 mt-1">求助、接单、互换，满足日常生活需求</p>
+          </div>
+        </div>
+        <div class="mt-4 flex items-end justify-center">
+          <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=3D+soft+clay+cartoon+style%2C+a+bulletin+board+with+colorful+sticky+notes+labeled+help%2C+order%2C+exchange%2C+a+woman+holding+a+basket+of+vegetables%2C+two+men+with+phone+and+box%2C+soft+pastel+colors%2C+clay+rendering%2C+round+shapes%2C+no+sharp+edges%2C+beige+tinted+background%2C+cute+and+warm+atmosphere&image_size=landscape_16_9" alt="邻里供需发布" class="w-full h-48 object-contain rounded-xl" />
+        </div>
+      </div>
+
+      <!-- 第三行：民生经验分享 + 民生技能干货 + 民生数据看板 -->
+      <div class="grid grid-cols-3 gap-5 mb-5">
+        <!-- 4. 民生经验分享 -->
+        <div class="bg-white rounded-2xl p-5 card-3d relative overflow-hidden" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="flex flex-col h-full">
+            <div class="mb-3">
+              <h3 class="text-base font-semibold text-gray-800">民生经验分享</h3>
+              <p class="text-xs text-gray-500 mt-1">分享生活技巧，解决民生难题</p>
+            </div>
+            <div class="flex-1 flex items-end justify-center">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=3D+soft+clay+cartoon+style%2C+a+notebook+with+a+light+bulb+and+pencil%2C+soft+pastel+colors%2C+clay+rendering%2C+round+shapes%2C+no+sharp+edges%2C+cream+white+tinted+background%2C+cute+and+warm+atmosphere&image_size=square" alt="民生经验分享" class="w-full h-32 object-contain rounded-xl" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 民生技能干货 -->
+        <div class="bg-macaron-yellow rounded-2xl p-5 card-3d relative overflow-hidden" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="flex flex-col h-full">
+            <div class="mb-3">
+              <h3 class="text-base font-semibold text-gray-800">民生技能干货</h3>
+              <p class="text-xs text-gray-500 mt-1">实用教程干货，提升生活技能</p>
+            </div>
+            <div class="flex-1 flex items-end justify-center">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=3D+soft+clay+cartoon+style%2C+a+tablet+showing+a+video+player+interface+with+a+wrench+tool+model%2C+soft+pastel+colors%2C+clay+rendering%2C+round+shapes%2C+no+sharp+edges%2C+yellow+tinted+background%2C+cute+and+warm+atmosphere&image_size=square" alt="民生技能干货" class="w-full h-32 object-contain rounded-xl" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 民生数据看板 -->
+        <div class="bg-macaron-blue rounded-2xl p-5 card-3d relative overflow-hidden" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="flex flex-col h-full">
+            <div class="mb-3">
+              <h3 class="text-base font-semibold text-gray-800">民生数据看板</h3>
+              <p class="text-xs text-gray-500 mt-1">数据透明可视化，共建美好社区</p>
+            </div>
+            <div class="flex-1 flex items-end justify-center">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=3D+soft+clay+cartoon+style%2C+a+computer+monitor+showing+line+chart+and+pie+chart+dashboard%2C+soft+pastel+colors%2C+clay+rendering%2C+round+shapes%2C+no+sharp+edges%2C+blue+tinted+background%2C+cute+and+warm+atmosphere&image_size=square" alt="民生数据看板" class="w-full h-32 object-contain rounded-xl" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部：4个价值标签 -->
+      <div class="grid grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gray-800">全民参与</h4>
+            <p class="text-xs text-gray-500">零门槛互助</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gray-800">双专区隔离</h4>
+            <p class="text-xs text-gray-500">有偿/无偿分区</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gray-800">智能精准匹配</h4>
+            <p class="text-xs text-gray-500">需求-技能匹配</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3" style="box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+          <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gray-800">可持续生态</h4>
+            <p class="text-xs text-gray-500">积分激励循环</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+      const loginTab = document.getElementById('loginTab');
+      const registerTab = document.getElementById('registerTab');
+      const registerCheck = document.getElementById('registerCheck');
+
+      forgotPasswordForm.classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        loginTab.classList.add('bg-white', 'text-gray-800', 'shadow-sm');
+        loginTab.classList.remove('text-gray-500');
+        registerTab.classList.remove('bg-primary-50', 'text-primary-600', 'shadow-sm');
+        registerTab.classList.add('text-gray-500');
+        registerCheck.classList.add('hidden');
+      } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        registerTab.classList.add('bg-primary-50', 'text-primary-600', 'shadow-sm');
+        registerTab.classList.remove('text-gray-500');
+        loginTab.classList.remove('bg-white', 'text-gray-800', 'shadow-sm');
+        loginTab.classList.add('text-gray-500');
+        registerCheck.classList.remove('hidden');
+      }
+    }
+
+    function showForgotPassword() {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('forgotPasswordForm').classList.remove('hidden');
+    }
+
+    function showLogin() {
+      document.getElementById('forgotPasswordForm').classList.add('hidden');
+      document.getElementById('loginForm').classList.remove('hidden');
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+</body>
+</html>

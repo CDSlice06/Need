@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== Need 平台全局样式 - 新设计风格 ========== */
+/* 配色：主色#5a8f6e 背景#faf9f6 文字#333/666/999 */
+
+@layer base {
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+    background-color: #faf9f6;
+    color: #333333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b0b0b0;
+  }
+}
+
+@layer components {
+  /* 通用圆角卡片 - 12px圆角 + 极淡阴影 */
+  .need-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 16px;
+  }
+
+  /* 主色按钮 - 深绿色 #5a8f6e */
+  .btn-primary {
+    background-color: #5a8f6e;
+    color: white;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+  .btn-primary:hover {
+    background-color: #4a7a5c;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* 次色按钮 - 边框样式 */
+  .btn-outline {
+    border: 1px solid #5a8f6e;
+    color: #5a8f6e;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+  .btn-outline:hover {
+    background-color: #f0f7f2;
+  }
+
+  /* 幽灵按钮 - 无背景 */
+  .btn-ghost {
+    color: #5a8f6e;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+  .btn-ghost:hover {
+    background-color: #f0f7f2;
+  }
+
+  /* 付费标签 - 红色系 */
+  .tag-paid {
+    background-color: #fef2f2;
+    color: #ef4444;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  /* 无偿标签 - 绿色系 */
+  .tag-free {
+    background-color: #f0f7f2;
+    color: #5a8f6e;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  /* 积分标签 - 橙色系 */
+  .tag-points {
+    background-color: #fff7ed;
+    color: #f97316;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  /* 民生#标签样式 */
+  .tag-hashtag {
+    display: inline-block;
+    background-color: #f0f7f2;
+    color: #5a8f6e;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .tag-hashtag:hover {
+    background-color: #e8f5ec;
+  }
+
+  .tag-hashtag-active {
+    background-color: #5a8f6e;
+    color: white;
+  }
+
+  /* 页面容器 - 三栏布局专用 */
+  .page-container {
+    padding: 20px 24px;
+    flex: 1;
+  }
+
+  /* 输入框样式 */
+  .input-field {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: #a3d4b0;
+    box-shadow: 0 0 0 2px rgba(90, 143, 110, 0.1);
+  }
+
+  /* 导航项样式 */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    color: #666666;
+  }
+  .nav-item:hover {
+    background-color: #f5f4f1;
+  }
+
+  .nav-item-active {
+    background-color: #f0f7f2;
+    color: #5a8f6e;
+    font-weight: 500;
+  }
+
+  /* 统计数字样式 */
+  .stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333333;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #999999;
+  }
+
+  /* 分割线 */
+  .divider {
+    height: 1px;
+    background-color: #e8e8e8;
+    margin: 16px 0;
+  }
+
+  /* 侧边栏卡片 */
+  .sidebar-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+}
+
+/* 淡入动画 */
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 页面切换动画 */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
